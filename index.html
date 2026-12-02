@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Clima Agora — previsão do tempo com dados abertos da Open-Meteo. Busque sua cidade, veja as próximas 24 horas e os próximos 7 dias." />
+  <meta name="theme-color" content="#f4f7fb" />
+  <meta property="og:title" content="Clima Agora — previsão sem complicação" />
+  <meta property="og:description" content="Previsão do tempo com dados abertos, busca por cidade, favoritos e 7 dias. Projeto de portfólio frontend." />
+  <title>Clima Agora — previsão do tempo</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Ícones (line icons) usados via <use> -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.2" />
+      <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" />
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z" />
+    </symbol>
+    <symbol id="i-cloud-sun" viewBox="0 0 24 24">
+      <path d="M8.2 6.4a3.6 3.6 0 0 1 6.4 1.2" />
+      <path d="M14.5 3.6v1.4M18.7 5.3l-1 1M20.4 9.5h-1.4M12.3 4.9l1-1" />
+      <path d="M6.3 18.5a3.9 3.9 0 0 1 .6-7.7 5.3 5.3 0 0 1 10.2 1.3 3.2 3.2 0 0 1-.4 6.4H6.3Z" />
+    </symbol>
+    <symbol id="i-cloud-moon" viewBox="0 0 24 24">
+      <path d="M17 4.6a5 5 0 0 0 2.6 7.7" />
+      <path d="M6.3 18.5a3.9 3.9 0 0 1 .6-7.7 5.3 5.3 0 0 1 10.2 1.3 3.2 3.2 0 0 1-.4 6.4H6.3Z" />
+    </symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24">
+      <path d="M6.4 18.8a4 4 0 0 1 .6-7.9 5.5 5.5 0 0 1 10.6 1.3 3.3 3.3 0 0 1-.4 6.6H6.4Z" />
+    </symbol>
+    <symbol id="i-fog" viewBox="0 0 24 24">
+      <path d="M6.4 14.6a3.9 3.9 0 0 1 .6-7.6 5.4 5.4 0 0 1 10.3 1.3 3.2 3.2 0 0 1-.4 6.3H6.4Z" />
+      <path d="M4.5 18h15M6.5 21h11" />
+    </symbol>
+    <symbol id="i-drizzle" viewBox="0 0 24 24">
+      <path d="M6.4 14.9a3.9 3.9 0 0 1 .6-7.7 5.4 5.4 0 0 1 10.3 1.3 3.2 3.2 0 0 1-.4 6.4H6.4Z" />
+      <path d="M8.5 18.2l-.8 1.6M12.4 18.2l-.8 1.6M16.3 18.2l-.8 1.6" />
+    </symbol>
+    <symbol id="i-rain" viewBox="0 0 24 24">
+      <path d="M6.4 14.4a3.9 3.9 0 0 1 .6-7.7 5.4 5.4 0 0 1 10.3 1.3 3.2 3.2 0 0 1-.4 6.4H6.4Z" />
+      <path d="M8.2 17.4l-1.1 3M12.2 17.4l-1.1 3M16.2 17.4l-1.1 3" />
+    </symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24">
+      <path d="M6.4 14.4a3.9 3.9 0 0 1 .6-7.7 5.4 5.4 0 0 1 10.3 1.3 3.2 3.2 0 0 1-.4 6.4H6.4Z" />
+      <path d="M8.3 18.1v3M6.9 19.1l2.8 1.6M9.7 19.1l-2.8 1.6M15.7 18.1v3M14.3 19.1l2.8 1.6M17.1 19.1l-2.8 1.6" />
+    </symbol>
+    <symbol id="i-storm" viewBox="0 0 24 24">
+      <path d="M6.4 14.4a3.9 3.9 0 0 1 .6-7.7 5.4 5.4 0 0 1 10.3 1.3 3.2 3.2 0 0 1-.4 6.4H6.4Z" />
+      <path d="M13.4 15.4l-2.2 3.4h2.7l-1.6 3" />
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="M16 16l4.2 4.2" />
+    </symbol>
+    <symbol id="i-location" viewBox="0 0 24 24">
+      <path d="M12 21s6.5-5.4 6.5-10.3a6.5 6.5 0 1 0-13 0C5.5 15.6 12 21 12 21Z" />
+      <circle cx="12" cy="10.6" r="2.4" />
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.8l5.9-.9L12 3.6Z" />
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" />
+    </symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24">
+      <path d="M3 8h10.5a2.5 2.5 0 1 0-2.5-2.5M3 12h15a2.5 2.5 0 1 1-2.5 2.5M3 16h7" />
+    </symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24">
+      <path d="M12 3.5s6 6.4 6 10.3a6 6 0 0 1-12 0C6 9.9 12 3.5 12 3.5Z" />
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="./" aria-label="Clima Agora — início">
+        <svg class="brand__mark" aria-hidden="true"><use href="#i-sun" /></svg>
+        <span>Clima Agora</span>
+      </a>
+
+      <div class="unit-toggle" role="group" aria-label="Unidade de temperatura">
+        <button type="button" class="unit-toggle__btn is-active" data-unit="c" aria-pressed="true">°C</button>
+        <button type="button" class="unit-toggle__btn" data-unit="f" aria-pressed="false">°F</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="conteudo">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">Dados abertos · Open-Meteo</p>
+      <h1 class="hero__title" id="hero-title">Como está o céu <em>por aí?</em></h1>
+      <p class="hero__text">
+        Busque uma cidade, salve as que você acompanha e veja as próximas 24 horas
+        e os próximos 7 dias. Sem cadastro, sem chave de API.
+      </p>
+
+      <form class="search" id="search-form" role="search" autocomplete="off">
+        <div class="search__box">
+          <svg class="search__icon" aria-hidden="true"><use href="#i-search" /></svg>
+          <label class="sr-only" for="city-input">Buscar cidade</label>
+          <input
+            class="search__input"
+            id="city-input"
+            name="city"
+            type="text"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="suggestions"
+            aria-describedby="search-hint"
+            placeholder="Digite uma cidade..."
+          />
+          <button class="search__geo" type="button" id="geo-btn" aria-label="Usar minha localização" title="Usar minha localização">
+            <svg aria-hidden="true"><use href="#i-location" /></svg>
+          </button>
+        </div>
+
+        <button class="btn btn--primary" type="submit">Buscar</button>
+
+        <ul class="suggestions" id="suggestions" role="listbox" aria-label="Cidades encontradas" hidden></ul>
+        <p class="sr-only" id="search-hint">Use as setas para navegar pelas sugestões e Enter para selecionar.</p>
+      </form>
+
+      <div class="favorites" id="favorites" aria-label="Cidades salvas"></div>
+    </section>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+
+    <div class="error-box" id="error-box" hidden>
+      <p id="error-message">Não foi possível carregar a previsão.</p>
+      <button class="btn btn--ghost btn--sm" type="button" id="retry-btn">Tentar novamente</button>
+    </div>
+
+    <section class="weather" id="weather" aria-label="Previsão do tempo">
+      <article class="now" id="now" data-theme="clear-day">
+        <div class="now__top">
+          <div>
+            <h2 class="now__city" id="now-city">—</h2>
+            <p class="now__meta" id="now-meta">—</p>
+          </div>
+          <button class="icon-btn" type="button" id="fav-btn" aria-pressed="false" aria-label="Salvar cidade nos favoritos">
+            <svg aria-hidden="true"><use href="#i-star" /></svg>
+          </button>
+        </div>
+
+        <div class="now__main">
+          <div class="now__temp-wrap">
+            <p class="now__temp">
+              <span id="now-temp">--</span><span class="now__unit" id="now-unit">°C</span>
+            </p>
+            <p class="now__range" id="now-range">—</p>
+          </div>
+          <div class="now__condition">
+            <svg class="now__icon" aria-hidden="true"><use href="#i-cloud" id="now-icon-use" /></svg>
+            <p class="now__desc" id="now-desc">—</p>
+            <p class="now__feels" id="now-feels">—</p>
+          </div>
+        </div>
+
+        <dl class="metrics">
+          <div class="metric">
+            <dt>Umidade</dt>
+            <dd id="m-humidity">—</dd>
+          </div>
+          <div class="metric">
+            <dt>Vento</dt>
+            <dd id="m-wind">—</dd>
+          </div>
+          <div class="metric">
+            <dt>Chuva agora</dt>
+            <dd id="m-rain">—</dd>
+          </div>
+          <div class="metric">
+            <dt>Sensação</dt>
+            <dd id="m-feels">—</dd>
+          </div>
+        </dl>
+
+        <div class="sun">
+          <span>Nascer <strong id="sunrise">—</strong></span>
+          <span>Pôr <strong id="sunset">—</strong></span>
+          <span class="sun__updated" id="updated">—</span>
+        </div>
+      </article>
+
+      <section class="block" aria-labelledby="hourly-title">
+        <div class="block__head">
+          <h2 class="block__title" id="hourly-title">Próximas 24 horas</h2>
+          <span class="block__hint">horário local</span>
+        </div>
+        <ul class="hourly" id="hourly-list"></ul>
+      </section>
+
+      <section class="block" aria-labelledby="daily-title">
+        <div class="block__head">
+          <h2 class="block__title" id="daily-title">Próximos 7 dias</h2>
+          <span class="block__hint">mínima e máxima</span>
+        </div>
+        <ul class="daily" id="daily-list"></ul>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <p>
+        Dados meteorológicos por
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+        (CC BY 4.0).
+      </p>
+      <p>Projeto de portfólio · dados reais, nenhuma chave de API.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
