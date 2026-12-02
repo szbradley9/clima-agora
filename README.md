@@ -87,7 +87,7 @@ Auditoria com Lighthouse (build estático, emulação mobile):
 
 ## Deploy
 
-🔗 [Ver online](LINK_DO_DEPLOY)
+🔗 [Ver online](https://szbradley9.github.io/clima-agora/)
 
 ## Licença
 
